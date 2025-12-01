@@ -1,0 +1,78 @@
+﻿# Build results
+bin/
+obj/
+out/
+
+# User-specific files
+*.user
+*.suo
+*.userprefs
+*.rsuser
+
+# Visual Studio cache/options
+.vs/
+*.vscode/
+
+# ASP.NET Scaffolding
+ScaffoldingReadMe.txt
+
+# Logs
+*.log
+
+# Environment variables
+.env
+*.env
+
+# NuGet Packages
+*.nupkg
+packages/
+*.snupkg
+.nuget/
+
+# Dotnet artifacts
+artifacts/
+
+# Rider IDE
+.idea/
+
+# Coverage reports
+coverage/
+*.coverage
+*.coveragexml
+
+# Publish output
+publish/
+app.publish/
+
+# Backup files
+*.bak
+
+# Temp files
+*.tmp
+*.temp
+
+# IIS Express
+.vs/
+*.iisexpress/
+
+# Generated files
+GeneratedTemplates/
+
+# Mac OS
+.DS_Store
+
+# Windows system files
+Thumbs.db
+desktop.ini
+
+# Node / Frontend (if you have swagger UI or frontend files)
+node_modules/
+npm-debug.log
+yarn-debug.log
+yarn-error.log
+
+# Certificates
+*.pfx
+*.p12
+*.cer
+*.key

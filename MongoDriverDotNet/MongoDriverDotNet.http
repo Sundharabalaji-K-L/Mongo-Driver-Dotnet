@@ -1,0 +1,6 @@
+@MongoDriverDotNet_HostAddress = http://localhost:5228
+
+GET {{MongoDriverDotNet_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
