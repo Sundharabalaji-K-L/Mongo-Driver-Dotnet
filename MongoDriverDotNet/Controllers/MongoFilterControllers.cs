@@ -74,4 +74,67 @@ public class MongoFilterControllers: ControllerBase
         var results = await _employeeCollection.Find(filter).ToListAsync();
         return Ok(results);
     }
+    
+    // In Filter
+    [HttpGet("in")]
+    public async Task<IActionResult> In([FromQuery] string[] names)
+    {
+        var filter = Builders<Employee>.Filter.In(emp => emp.Name, names);
+        var results = await _employeeCollection.Find(filter).ToListAsync();
+        
+        return  Ok(results);
+    }
+    
+    // Not In Filter
+    [HttpGet("not-in")]
+    public async Task<IActionResult> NotIn([FromQuery] string[] names)
+    {
+        var filter = Builders<Employee>.Filter.Nin(emp => emp.Name, names);
+        var results = await _employeeCollection.Find(filter).ToListAsync();
+
+        return Ok(results);
+    }
+    
+    
+    // And Filter
+    [HttpGet("and")]
+    public async Task<IActionResult> And(string name, int age)
+    {
+        var filter = Builders<Employee>.Filter.And(
+            Builders<Employee>.Filter.Eq(emp=> emp.Name, name),
+            Builders<Employee>.Filter.Eq(emp=> emp.Age, age));
+
+        var results = await _employeeCollection.Find(filter).ToListAsync();
+        return Ok(results);
+    }
+    
+    // OR Filter
+    [HttpGet("or")]
+    public async Task<IActionResult> OR(string name, int age)
+    {
+        var filter = Builders<Employee>.Filter.Or(
+            Builders<Employee>.Filter.Eq(emp=> emp.Name, name),
+            Builders<Employee>.Filter.Eq(emp=> emp.Age, age));
+        
+        var results = await _employeeCollection.Find(filter).ToListAsync();
+        return Ok(results);
+    }
+    
+    // Exists Filter(used to get documents by checking field present in it, can be used with false to get docs not having the field)
+    [HttpGet("exists")]
+    public async Task<IActionResult> Exists(string fieldName)
+    {
+        var filter = Builders<Employee>.Filter.Exists(fieldName);
+        var results = await _employeeCollection.Find(filter).ToListAsync();
+        return Ok(results);
+    }
+    
+    // Exists Filter using False
+    [HttpGet("not-exists")]
+    public async Task<IActionResult> NotExists(string fieldName)
+    {
+        var filter = Builders<Employee>.Filter.Exists(fieldName, false);
+        var results = await _employeeCollection.Find(filter).ToListAsync();
+        return Ok(results);
+    }
 }
